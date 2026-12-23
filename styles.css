@@ -720,3 +720,5 @@ kbd {
 @media (max-width: 640px) { .talk-list li { grid-template-columns: minmax(0, 1fr); gap: 4px; } .talk-list a { padding: 6px 0; } }
 .talk-note { margin-top: 6px; font-size: 16px; color: var(--text-dim); } .talk-note + .talk-list { margin-top: 16px; }
 .talk-more summary { padding: 14px 0; font-size: 15px; font-weight: 600; color: var(--accent); cursor: pointer; } .talk-more .talk-list { margin-top: 0; } .talk-more { margin-bottom: 40px; }
+.more:not(.more-block) > summary { margin-top: 8px; padding: 6px 0; }
+.locker-levels li:first-child b { color: var(--accent-dark); }

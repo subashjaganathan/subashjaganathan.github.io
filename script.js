@@ -21,7 +21,7 @@
       requestAnimationFrame(step);
     });
   }, { threshold: 0.4 });
-  counters.forEach(function (c) { obs.observe(c); });
+  counters.forEach(function (c) { c.textContent = "0"; obs.observe(c); });
 })();
 
 /* ---------- Nav: scrolled state + mobile toggle ---------- */
