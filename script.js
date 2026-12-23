@@ -108,7 +108,7 @@
    load ever flickers; siblings in a grid get a short stagger. */
 (function () {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-  var sel = ".section-head, .about-text, .facts, .skill-card, .frameworks, .proj-card, .spotlight, .tl-item, " +
+  var sel = ".section-head, .about-text, .facts, .skill-card, .kit, .proj-card, .spotlight, .tl-item, " +
             ".do-card, .res-card, .talk, .cert-new, .stats-grid, .impact-card, .community-cta, .cert-group, .edu-card, .contact-box, .vol-card";
   var fold = window.innerHeight;
   var io = new IntersectionObserver(function (entries) {
