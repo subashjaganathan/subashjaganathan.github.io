@@ -44,12 +44,12 @@
       { "@type": "CollegeOrUniversity", "name": "Amrita Vishwa Vidyapeetham" },
       { "@type": "CollegeOrUniversity", "name": "Sri Krishna Arts and Science College" }
     ],
-    "knowsAbout": ["Digital Forensics", "Incident Response", "SOC Operations", "Threat Hunting", "OT Security", "ICS Security", "IoT Security", "Penetration Testing", "Cloud Security", "AI Security", "Malware Analysis", "Threat Intelligence", "Application Security", "Cloud Forensics", "Cyber Advisory", "Governance Risk and Compliance", "ISO/IEC 27001", "NIST Cybersecurity Framework", "NIST SP 800-53", "Risk Assessment", "Security Auditing"]
+    "knowsAbout": ["Digital Forensics", "Incident Response", "SOC Operations", "Threat Hunting", "OT Security", "ICS Security", "IoT Security", "Automotive Security", "Penetration Testing", "Red Teaming", "AI Red Teaming", "Social Engineering", "OSINT", "Cloud Security", "AI Security", "Malware Analysis", "Threat Intelligence", "Application Security", "Cloud Forensics", "Cyber Advisory", "Governance Risk and Compliance", "ISO/IEC 27001", "NIST Cybersecurity Framework", "NIST SP 800-53", "Risk Assessment", "Security Auditing"]
   }
   </script>
   <link rel="preload" href="assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
-  <link rel="stylesheet" href="styles.css?v=16" />
+  <link rel="stylesheet" href="styles.css?v=19" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f62fe' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2l8 4v6c0 5.25-3.5 9.4-8 10-4.5-.6-8-4.75-8-10V6z'/></svg>" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
@@ -97,6 +97,150 @@
   </header>
 
   <main id="main">
+    <!-- ============ DFIR ACROSS INDUSTRIES (cases.js) ============ -->
+    <section class="cases" id="cases" aria-labelledby="cases-title">
+      <div class="cases-in">
+        <h2 id="cases-title">Every industry gets attacked. Every attacker leaves evidence.</h2>
+        <p class="cases-lead">Pick your industry. Red is the way the attacker moved. Blue is how I follow the evidence back.</p>
+        <div class="case-tabs" role="group" aria-label="Choose an industry">
+          <button type="button" data-case="banking" aria-pressed="true">Banking</button>
+          <button type="button" data-case="it" aria-pressed="false">IT and software</button>
+          <button type="button" data-case="government" aria-pressed="false">Government</button>
+          <button type="button" data-case="energy" aria-pressed="false">Energy and utilities</button>
+          <button type="button" data-case="factory" aria-pressed="false">Manufacturing</button>
+          <button type="button" data-case="hospital" aria-pressed="false">Healthcare</button>
+          <button type="button" data-case="automotive" aria-pressed="false">Automotive</button>
+          <button type="button" data-case="police" aria-pressed="false">Police and mobile</button>
+          <button type="button" data-case="cloud" aria-pressed="false">Cloud and telecom</button>
+          <button type="button" data-case="retail" aria-pressed="false">Retail and e-commerce</button>
+          <button type="button" data-case="education" aria-pressed="false">Education</button>
+        </div>
+        <div class="case-stage" id="caseStage">
+          <canvas tabindex="0" role="img" aria-label="3D model of the industry you chose. The attack route runs in red, then the investigation follows it in blue. Drag, or use the left and right arrow keys, to turn it."></canvas>
+          <img class="case-still" src="assets/case-still.webp" width="1200" height="760" loading="lazy" alt="" />
+          <div class="pin" aria-hidden="true"><b>1</b><span></span></div><div class="pin" aria-hidden="true"><b>2</b><span></span></div><div class="pin" aria-hidden="true"><b>3</b><span></span></div>
+          <button type="button" class="case-pause" hidden>Pause animation</button>
+        </div>
+        <article class="case" id="case-banking">
+          <div class="case-top"><h3>Ransomware at a bank</h3><p>One employee opens one email. By night the attacker has an admin account and is heading for the core systems.</p></div>
+          <ol class="case-steps">
+            <li><h4>Staff computer</h4><dl><dt>I look for</dt><dd>The email, its attachment and the first program it started.</dd><dt>It shows</dt><dd>When the attacker got in, and through which account.</dd><dt>Tools</dt><dd>KAPE, email headers</dd></dl></li>
+            <li><h4>Server</h4><dl><dt>I look for</dt><dd>Admin logins at 2 am from a computer that never does that.</dd><dt>It shows</dt><dd>How far they moved and whose access they used.</dd><dt>Tools</dt><dd>Windows event logs, Hayabusa</dd></dl></li>
+            <li><h4>Core systems</h4><dl><dt>I look for</dt><dd>Ransomware in memory, and data sent out before the files were locked.</dd><dt>It shows</dt><dd>What was encrypted, and what may have been stolen.</dd><dt>Tools</dt><dd>Volatility 3, firewall logs</dd></dl></li>
+          </ol>
+          <p class="case-out"><strong>The outcome.</strong> The bank knows how it started, what was touched, which accounts to lock and what is safe to restore.</p>
+          <div class="case-end"><div><h4>Is your bank or finance company under attack?</h4><p>I can run the DFIR: find how they got in, what they reached and what is safe to restore.</p></div><div class="case-actions"><a href="#contact" class="btn case-contact js-email" data-subject="DFIR help needed: banking and finance" data-body="Hi Subash, we may have been attacked and need DFIR help.\n\nName:\nOrganization:\nWhat happened:\nWhen it was first noticed:\nIs it still happening? (yes / no / not sure):\nSystems affected:\nWhat has been done so far:\nBest number or way to reach me:\n\n(Please do not send passwords or evidence files in this email.)">Get DFIR help for a bank</a></div></div>
+        </article>
+        <article class="case" id="case-it" hidden>
+          <div class="case-top"><h3>A poisoned software update</h3><p>One developer installs a fake package. The attacker uses it to slip bad code into an update that every customer trusts.</p></div>
+          <ol class="case-steps">
+            <li><h4>Developer laptop</h4><dl><dt>I look for</dt><dd>The package that was installed, and the saved passwords and keys it read.</dd><dt>It shows</dt><dd>Where the attack began, and which keys must be replaced.</dd><dt>Tools</dt><dd>KAPE, Hayabusa</dd></dl></li>
+            <li><h4>Build server</h4><dl><dt>I look for</dt><dd>Jobs and code changes that nobody on the team approved.</dd><dt>It shows</dt><dd>When the bad code went in, and into which versions.</dd><dt>Tools</dt><dd>Build logs, Git history</dd></dl></li>
+            <li><h4>Software update</h4><dl><dt>I look for</dt><dd>Differences between the released file and a clean build.</dd><dt>It shows</dt><dd>What the hidden code does, and which customers received it.</dd><dt>Tools</dt><dd>YARA, malware analysis</dd></dl></li>
+          </ol>
+          <p class="case-out"><strong>The outcome.</strong> The company knows which versions are unsafe, can warn the right customers and rebuild from clean code.</p>
+          <div class="case-end"><div><h4>Has your IT or software company been attacked?</h4><p>I can run the DFIR: trace the way in, find the bad code and list who is affected.</p></div><div class="case-actions"><a href="#contact" class="btn case-contact js-email" data-subject="DFIR help needed: IT and software" data-body="Hi Subash, we may have been attacked and need DFIR help.\n\nName:\nOrganization:\nWhat happened:\nWhen it was first noticed:\nIs it still happening? (yes / no / not sure):\nSystems affected:\nWhat has been done so far:\nBest number or way to reach me:\n\n(Please do not send passwords or evidence files in this email.)">Get DFIR help for an IT company</a></div></div>
+        </article>
+        <article class="case" id="case-government" hidden>
+          <div class="case-top"><h3>A spy who stayed for months</h3><p>A well-made email reaches one officer. The attacker breaks nothing. They read quietly and wait.</p></div>
+          <ol class="case-steps">
+            <li><h4>Officer’s computer</h4><dl><dt>I look for</dt><dd>The email, the document it carried and what started after each restart.</dd><dt>It shows</dt><dd>How they got in, and how they stayed.</dd><dt>Tools</dt><dd>KAPE, email headers</dd></dl></li>
+            <li><h4>File server</h4><dl><dt>I look for</dt><dd>One account reading folders that it has no reason to open.</dd><dt>It shows</dt><dd>Which documents were of interest, and may be exposed.</dd><dt>Tools</dt><dd>Windows event logs, Hayabusa</dd></dl></li>
+            <li><h4>Hidden channel</h4><dl><dt>I look for</dt><dd>Small, regular connections to the same address, day and night.</dd><dt>It shows</dt><dd>Which other computers are infected.</dd><dt>Tools</dt><dd>Zeek, YARA</dd></dl></li>
+          </ol>
+          <p class="case-out"><strong>The outcome.</strong> The department can remove every foothold at the same time, so the attacker cannot simply return.</p>
+          <div class="case-end"><div><h4>Has your department been attacked?</h4><p>I can run the DFIR: find every foothold, what was read and how long they were inside.</p></div><div class="case-actions"><a href="#contact" class="btn case-contact js-email" data-subject="DFIR help needed: government" data-body="Hi Subash, we may have been attacked and need DFIR help.\n\nName:\nOrganization:\nWhat happened:\nWhen it was first noticed:\nIs it still happening? (yes / no / not sure):\nSystems affected:\nWhat has been done so far:\nBest number or way to reach me:\n\n(Please do not send passwords or evidence files in this email.)">Get DFIR help for government</a></div></div>
+        </article>
+        <article class="case" id="case-energy" hidden>
+          <div class="case-top"><h3>A substation switched off</h3><p>The attacker reaches the control room, then uses its own tools to open the breakers.</p></div>
+          <ol class="case-steps">
+            <li><h4>Control room</h4><dl><dt>I look for</dt><dd>Remote sessions, and commands sent while no operator was at the desk.</dd><dt>It shows</dt><dd>Whether a person made a mistake or an attacker took control.</dd><dt>Tools</dt><dd>Windows event logs, Plaso timeline</dd></dl></li>
+            <li><h4>Substation gateway</h4><dl><dt>I look for</dt><dd>Control messages from a computer that should never send them.</dd><dt>It shows</dt><dd>The exact path from the office network to the equipment.</dd><dt>Tools</dt><dd>Wireshark, Zeek</dd></dl></li>
+            <li><h4>Breaker controls</h4><dl><dt>I look for</dt><dd>The equipment’s own event record and settings, compared with a good copy.</dd><dt>It shows</dt><dd>What was switched, when, and whether settings were changed.</dd><dt>Tools</dt><dd>Relay event records</dd></dl></li>
+          </ol>
+          <p class="case-out"><strong>The outcome.</strong> Engineers can restore power safely, and know that the attacker cannot switch it off again the same way.</p>
+          <div class="case-end"><div><h4>Is your plant or grid under attack?</h4><p>I can run the DFIR across office and control systems, working alongside your engineers.</p></div><div class="case-actions"><a href="#contact" class="btn case-contact js-email" data-subject="DFIR help needed: energy and utilities" data-body="Hi Subash, we may have been attacked and need DFIR help.\n\nName:\nOrganization:\nWhat happened:\nWhen it was first noticed:\nIs it still happening? (yes / no / not sure):\nSystems affected:\nWhat has been done so far:\nBest number or way to reach me:\n\n(Please do not send passwords or evidence files in this email.)">Get DFIR help for energy</a></div></div>
+        </article>
+        <article class="case" id="case-factory" hidden>
+          <div class="case-top"><h3>A production line that stopped</h3><p>A supplier’s remote access is misused to reach the machines that run the plant.</p></div>
+          <ol class="case-steps">
+            <li><h4>Remote access</h4><dl><dt>I look for</dt><dd>A supplier login at an odd hour or from an unusual country.</dd><dt>It shows</dt><dd>Which door was used, and for how long it was open.</dd><dt>Tools</dt><dd>VPN logs, Splunk</dd></dl></li>
+            <li><h4>Engineering computer</h4><dl><dt>I look for</dt><dd>Control programs that were opened, changed or copied.</dd><dt>It shows</dt><dd>Whether the attacker altered the process or only watched it.</dd><dt>Tools</dt><dd>FTK Imager, Plaso timeline</dd></dl></li>
+            <li><h4>Machine controller</h4><dl><dt>I look for</dt><dd>New commands on the control network, compared with a known good copy.</dd><dt>It shows</dt><dd>Exactly which machine was changed, and when.</dd><dt>Tools</dt><dd>Wireshark, Zeek</dd></dl></li>
+          </ol>
+          <p class="case-out"><strong>The outcome.</strong> The plant can plan a safe restart, because the team knows which controller was changed and what to restore.</p>
+          <div class="case-end"><div><h4>Is your factory under attack?</h4><p>I can run the DFIR across office and plant systems, working alongside your engineers.</p></div><div class="case-actions"><a href="#contact" class="btn case-contact js-email" data-subject="DFIR help needed: manufacturing and OT" data-body="Hi Subash, we may have been attacked and need DFIR help.\n\nName:\nOrganization:\nWhat happened:\nWhen it was first noticed:\nIs it still happening? (yes / no / not sure):\nSystems affected:\nWhat has been done so far:\nBest number or way to reach me:\n\n(Please do not send passwords or evidence files in this email.)">Get DFIR help for a factory</a></div></div>
+        </article>
+        <article class="case" id="case-hospital" hidden>
+          <div class="case-top"><h3>Patient records on the move</h3><p>An old computer beside a scanner becomes the way in to thousands of patient images.</p></div>
+          <ol class="case-steps">
+            <li><h4>Scanner computer</h4><dl><dt>I look for</dt><dd>A remote tool nobody installed, and the USB drive it came from.</dd><dt>It shows</dt><dd>How the attacker got a foothold on a machine that cannot easily be patched.</dd><dt>Tools</dt><dd>Registry, Plaso timeline</dd></dl></li>
+            <li><h4>Image server</h4><dl><dt>I look for</dt><dd>One account opening thousands of records in an hour.</dd><dt>It shows</dt><dd>Which patients are affected.</dd><dt>Tools</dt><dd>Access logs, Splunk</dd></dl></li>
+            <li><h4>Way out</h4><dl><dt>I look for</dt><dd>A large upload to an address the hospital never uses.</dd><dt>It shows</dt><dd>How much data left, and where it went.</dd><dt>Tools</dt><dd>Zeek, firewall logs</dd></dl></li>
+          </ol>
+          <p class="case-out"><strong>The outcome.</strong> The hospital can work out whose records were exposed, and tell patients and regulators with evidence.</p>
+          <div class="case-end"><div><h4>Is your hospital or clinic under attack?</h4><p>I can run the DFIR while your team keeps patient care going.</p></div><div class="case-actions"><a href="#contact" class="btn case-contact js-email" data-subject="DFIR help needed: healthcare" data-body="Hi Subash, we may have been attacked and need DFIR help.\n\nName:\nOrganization:\nWhat happened:\nWhen it was first noticed:\nIs it still happening? (yes / no / not sure):\nSystems affected:\nWhat has been done so far:\nBest number or way to reach me:\n\n(Please do not send passwords or evidence files in this email.)">Get DFIR help for healthcare</a></div></div>
+        </article>
+        <article class="case" id="case-automotive" hidden>
+          <div class="case-top"><h3>A car opened without its key</h3><p>The attacker comes in over the car’s internet connection and crosses to the door locks.</p></div>
+          <ol class="case-steps">
+            <li><h4>Antenna</h4><dl><dt>I look for</dt><dd>A connection the car should never have accepted.</dd><dt>It shows</dt><dd>Whether the attack came from far away or from beside the car.</dd><dt>Tools</dt><dd>Telematics logs</dd></dl></li>
+            <li><h4>Gateway</h4><dl><dt>I look for</dt><dd>Unlock messages on the car’s network with no key nearby.</dd><dt>It shows</dt><dd>That the command was injected, not sent by the owner.</dd><dt>Tools</dt><dd>CAN bus capture, candump</dd></dl></li>
+            <li><h4>Door unit</h4><dl><dt>I look for</dt><dd>Stored fault codes and the moment they were set.</dd><dt>It shows</dt><dd>When the doors opened, in order with everything else.</dd><dt>Tools</dt><dd>UDS diagnostics</dd></dl></li>
+          </ol>
+          <p class="case-out"><strong>The outcome.</strong> The timeline helps separate a theft from a fault or a misused key, and shows the maker what to fix.</p>
+          <div class="case-end"><div><h4>Has a vehicle or connected system been attacked?</h4><p>I can run the DFIR: collect the vehicle and app evidence and explain what happened.</p></div><div class="case-actions"><a href="#contact" class="btn case-contact js-email" data-subject="DFIR help needed: automotive" data-body="Hi Subash, we may have been attacked and need DFIR help.\n\nName:\nOrganization:\nWhat happened:\nWhen it was first noticed:\nIs it still happening? (yes / no / not sure):\nSystems affected:\nWhat has been done so far:\nBest number or way to reach me:\n\n(Please do not send passwords or evidence files in this email.)">Get DFIR help for a vehicle</a><a class="case-lab" href="vehicle-lab/">Try my car hacking lab</a></div></div>
+        </article>
+        <article class="case" id="case-police" hidden>
+          <div class="case-top"><h3>A loan app scam</h3><p>A victim installs a fake loan app. It reads their contacts and photos, then the threats begin.</p></div>
+          <ol class="case-steps">
+            <li><h4>Fake app</h4><dl><dt>I look for</dt><dd>Where it came from and every permission it was given.</dd><dt>It shows</dt><dd>What the app was able to see and take.</dd><dt>Tools</dt><dd>Cellebrite</dd></dl></li>
+            <li><h4>Messages</h4><dl><dt>I look for</dt><dd>One-time passwords it read, and the threats that followed.</dd><dt>It shows</dt><dd>The link between the app, the fraud and the blackmail.</dd><dt>Tools</dt><dd>Magnet AXIOM</dd></dl></li>
+            <li><h4>Stored files</h4><dl><dt>I look for</dt><dd>Copied photos and contacts, and the servers they were sent to.</dd><dt>It shows</dt><dd>Where the data went, and who to ask for records next.</dd><dt>Tools</dt><dd>Magnet AXIOM, OSINT</dd></dl></li>
+          </ol>
+          <p class="case-out"><strong>The outcome.</strong> Investigators get properly preserved evidence, and a trail towards the people behind the app.</p>
+          <div class="case-end"><div><h4>Do you have a phone or fraud case to investigate?</h4><p>I can do the forensics: recover the evidence, build the timeline and write it up clearly.</p></div><div class="case-actions"><a href="#contact" class="btn case-contact js-email" data-subject="DFIR help needed: mobile and fraud case" data-body="Hi Subash, we may have been attacked and need DFIR help.\n\nName:\nOrganization:\nWhat happened:\nWhen it was first noticed:\nIs it still happening? (yes / no / not sure):\nSystems affected:\nWhat has been done so far:\nBest number or way to reach me:\n\n(Please do not send passwords or evidence files in this email.)">Get forensics help for a case</a></div></div>
+        </article>
+        <article class="case" id="case-cloud" hidden>
+          <div class="case-top"><h3>A leaked cloud key</h3><p>A key left in public code gives a stranger the run of a company’s cloud account.</p></div>
+          <ol class="case-steps">
+            <li><h4>Sign-in</h4><dl><dt>I look for</dt><dd>The first use of the key from an address nobody recognises.</dd><dt>It shows</dt><dd>When the key was found, and how long the attacker had.</dd><dt>Tools</dt><dd>CloudTrail, Azure sign-in logs</dd></dl></li>
+            <li><h4>Admin rights</h4><dl><dt>I look for</dt><dd>New administrators, keys and rules that nobody asked for.</dd><dt>It shows</dt><dd>Every way back in that must be closed.</dd><dt>Tools</dt><dd>CloudTrail, Azure activity logs</dd></dl></li>
+            <li><h4>Storage</h4><dl><dt>I look for</dt><dd>Files listed and copied out overnight.</dd><dt>It shows</dt><dd>What was taken, and who must be told.</dd><dt>Tools</dt><dd>Storage access logs</dd></dl></li>
+          </ol>
+          <p class="case-out"><strong>The outcome.</strong> The company knows what was taken, and closes every door the key opened.</p>
+          <div class="case-end"><div><h4>Has your cloud or telecom network been attacked?</h4><p>I can run the DFIR: trace the stolen access, what it opened and what to shut off.</p></div><div class="case-actions"><a href="#contact" class="btn case-contact js-email" data-subject="DFIR help needed: cloud and telecom" data-body="Hi Subash, we may have been attacked and need DFIR help.\n\nName:\nOrganization:\nWhat happened:\nWhen it was first noticed:\nIs it still happening? (yes / no / not sure):\nSystems affected:\nWhat has been done so far:\nBest number or way to reach me:\n\n(Please do not send passwords or evidence files in this email.)">Get DFIR help for cloud</a></div></div>
+        </article>
+        <article class="case" id="case-retail" hidden>
+          <div class="case-top"><h3>Card details stolen at the checkout</h3><p>A few lines of code are hidden in an online shop. Every customer who pays also hands their card to a stranger.</p></div>
+          <ol class="case-steps">
+            <li><h4>Shop server</h4><dl><dt>I look for</dt><dd>Files that changed when no update was planned, and who logged in before that.</dd><dt>It shows</dt><dd>How the attacker got in, and when.</dd><dt>Tools</dt><dd>Web server logs, file hashes</dd></dl></li>
+            <li><h4>Checkout page</h4><dl><dt>I look for</dt><dd>A script that reads card details as they are typed.</dd><dt>It shows</dt><dd>What was copied, and during which days.</dd><dt>Tools</dt><dd>Burp Suite, page source</dd></dl></li>
+            <li><h4>Way out</h4><dl><dt>I look for</dt><dd>Card data sent to a web address made to look like a normal service.</dd><dt>It shows</dt><dd>Where the data went, and what to block and report.</dd><dt>Tools</dt><dd>Zeek, firewall logs</dd></dl></li>
+          </ol>
+          <p class="case-out"><strong>The outcome.</strong> The shop knows which customers to warn and for which dates, and can take payments safely again.</p>
+          <div class="case-end"><div><h4>Has your shop or website been attacked?</h4><p>I can run the DFIR: find the bad code, the dates it ran and which customers to warn.</p></div><div class="case-actions"><a href="#contact" class="btn case-contact js-email" data-subject="DFIR help needed: retail and e-commerce" data-body="Hi Subash, we may have been attacked and need DFIR help.\n\nName:\nOrganization:\nWhat happened:\nWhen it was first noticed:\nIs it still happening? (yes / no / not sure):\nSystems affected:\nWhat has been done so far:\nBest number or way to reach me:\n\n(Please do not send passwords or evidence files in this email.)">Get DFIR help for a shop</a></div></div>
+        </article>
+        <article class="case" id="case-education" hidden>
+          <div class="case-top"><h3>Exam results changed overnight</h3><p>A stolen staff password opens the results system. By morning, some marks are not what the teachers entered.</p></div>
+          <ol class="case-steps">
+            <li><h4>Staff account</h4><dl><dt>I look for</dt><dd>A login at an odd hour, from a device the teacher has never used.</dd><dt>It shows</dt><dd>Whether the password was stolen, shared or guessed.</dd><dt>Tools</dt><dd>Sign-in logs</dd></dl></li>
+            <li><h4>Results database</h4><dl><dt>I look for</dt><dd>Every edit made to the marks, compared with the last good backup.</dd><dt>It shows</dt><dd>Which results changed, from what, to what.</dd><dt>Tools</dt><dd>Database audit logs</dd></dl></li>
+            <li><h4>Student portal</h4><dl><dt>I look for</dt><dd>Who opened or downloaded those results soon afterwards.</dd><dt>It shows</dt><dd>Who may have gained from it, and what else was exposed.</dd><dt>Tools</dt><dd>Web server logs, Splunk</dd></dl></li>
+          </ol>
+          <p class="case-out"><strong>The outcome.</strong> The institution can restore the right marks and show exactly who changed what.</p>
+          <div class="case-end"><div><h4>Has your school or university been attacked?</h4><p>I can run the DFIR: find whose account was used, what changed and what was exposed.</p></div><div class="case-actions"><a href="#contact" class="btn case-contact js-email" data-subject="DFIR help needed: education" data-body="Hi Subash, we may have been attacked and need DFIR help.\n\nName:\nOrganization:\nWhat happened:\nWhen it was first noticed:\nIs it still happening? (yes / no / not sure):\nSystems affected:\nWhat has been done so far:\nBest number or way to reach me:\n\n(Please do not send passwords or evidence files in this email.)">Get DFIR help for education</a></div></div>
+        </article>
+        <div class="case-first"><h3>Under attack right now? Do these first</h3><ol>
+          <li><b>Disconnect, but do not switch off.</b> Take affected computers off the network and leave them on, so the evidence in memory survives. If a machine runs a plant, power or patient care, ask the operations team first.</li>
+          <li><b>Do not wipe or reinstall.</b> Keep the logs, emails, ransom notes and backups as they are, and write down what you saw and when.</li>
+          <li><b>Write to me from a safe device.</b> The attacker may be reading your work email, so use another account and phone.</li>
+        </ol></div>
+        <p class="cases-note">These are teaching examples, not client cases. My real case work stays confidential.</p>
+      </div>
+    </section>
+
+
     <!-- ============ ABOUT ============ -->
     <section class="section" id="about">
       <div class="section-head"><p class="eyebrow">About</p><h2 class="section-title">Profile</h2></div>
@@ -130,8 +274,8 @@
             <div><dt>Role</dt><dd>Senior Associate, Cyber, Emerging Technology &amp; Digital Risk</dd></div>
             <div><dt>Company</dt><dd>PwC India</dd></div>
             <div><dt>Experience</dt><dd>6+ years</dd></div>
-            <div><dt>Focus</dt><dd>DFIR, SOC, Threat Hunting, OT/IoT Security, Penetration Testing, AI Security</dd></div>
-            <div><dt>Sectors</dt><dd>Government, BFSI, Critical Infrastructure, Energy &amp; Utilities, Healthcare, Telecom, Manufacturing, Law Enforcement and more</dd></div>
+            <div><dt>Focus</dt><dd>DFIR, SOC, Threat Hunting, OT/IoT and Automotive Security, Red Teaming, Penetration Testing, AI Security</dd></div>
+            <div><dt>Sectors</dt><dd>Government, BFSI, IT &amp; Software, Critical Infrastructure, Energy &amp; Utilities, Healthcare, Telecom, Manufacturing, Law Enforcement and more</dd></div>
             <div><dt>Location</dt><dd>Coimbatore, India</dd></div>
           </dl>
         </aside>
@@ -145,8 +289,8 @@
         <div class="skill-card">
           <div class="skill-head"><span class="skill-icon"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5.25-3.5 9.4-8 10-4.5-.6-8-4.75-8-10V6z"/></svg></span><h3>Security Domains</h3></div>
           <div class="tags">
-            <span>DFIR</span><span>SOC Operations</span><span>Threat Hunting</span><span>OT / IoT Security</span><span>ICS / SCADA</span>
-            <span>Penetration Testing</span><span>Cloud Security</span><span>AI Security</span><span>Memory Forensics</span>
+            <span>DFIR</span><span>SOC Operations</span><span>Threat Hunting</span><span>OT / IoT Security</span><span>ICS / SCADA</span><span>Automotive Security</span>
+            <span>Penetration Testing (VAPT)</span><span>Red Teaming</span><span>AI Red Teaming</span><span>Social Engineering</span><span>Cloud Security</span><span>AI Security</span><span>Memory Forensics</span>
             <span>Mobile Forensics</span><span>Cloud Forensics</span><span>Malware RE</span><span>Threat Intel</span><span>OSINT</span>
             <span>Dark Web Forensics</span><span>Purple Teaming</span><span>Data Recovery</span><span>GRC</span><span>Cyber Advisory</span><span>Risk Management</span><span>Security Audit</span><span>Compliance</span>
           </div>
@@ -221,7 +365,7 @@
           </div>
           <div class="fw-group">
             <span class="fw-label">OT / ICS Security</span>
-            <div class="tags fw-tags"><span>IEC 62443</span><span>NIST SP 800-82</span><span>NERC CIP</span><span>Purdue Model</span><span>ATT&amp;CK for ICS</span></div>
+            <div class="tags fw-tags"><span>IEC 62443</span><span>NIST SP 800-82</span><span>NERC CIP</span><span>Purdue Model</span><span>ATT&amp;CK for ICS</span><span>ISO 24089 (automotive)</span></div>
           </div>
           <div class="fw-group">
             <span class="fw-label">IT Governance &amp; Compliance</span>
@@ -231,102 +375,6 @@
             <span class="fw-label">Privacy &amp; Regulatory</span>
             <div class="tags fw-tags"><span>DPDP Act</span><span>GDPR</span><span>PCI DSS</span><span>HIPAA</span><span>RBI</span><span>SEBI</span></div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ PROJECTS ============ -->
-    <section class="section" id="projects">
-      <div class="section-head"><p class="eyebrow">Open source</p><h2 class="section-title">Tools I build and maintain</h2><p class="section-intro">Used by the DFIR community in real enterprise incident response.</p></div>
-      <div class="proj-grid">
-        <a class="proj-card" href="https://github.com/subashjaganathan/hawkscan" target="_blank" rel="noopener">
-          <div class="proj-top"><span class="proj-icon"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span><span class="proj-stars">malware scanner</span></div>
-          <h3>hawkscan</h3>
-          <p>Offline, explainable malware scanner for any file on any OS. Combines static analysis, heuristics and YARA rules to flag malicious files with clear, human-readable reasoning for every verdict.</p>
-          <div class="proj-meta"><span class="lang-dot py"></span>Python<span class="proj-license">MIT</span></div>
-        </a>
-        <a class="proj-card" href="https://github.com/subashjaganathan/windows-dfir-toolkit" target="_blank" rel="noopener">
-          <div class="proj-top"><span class="proj-icon"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span><span class="proj-stars"><svg aria-hidden="true" class="star-ico" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>4+</span></div>
-          <h3>windows-dfir-toolkit</h3>
-          <p>Professional Windows IR evidence collection toolkit: automated triage acquisition of volatile data, event logs, registry hives and forensic artifacts for enterprise incident response.</p>
-          <div class="proj-meta"><span class="lang-dot ps"></span>PowerShell<span class="proj-license">MIT</span></div>
-        </a>
-        <a class="proj-card" href="https://github.com/subashjaganathan/Linux-DFIR-Toolkit" target="_blank" rel="noopener">
-          <div class="proj-top"><span class="proj-icon"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span><span class="proj-stars"><svg aria-hidden="true" class="star-ico" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>5+</span></div>
-          <h3>Linux-DFIR-Toolkit</h3>
-          <p>Enterprise-grade Linux DFIR &amp; incident response toolkit for rapid artifact collection, live response and triage across production server fleets.</p>
-          <div class="proj-meta"><span class="lang-dot sh"></span>Shell<span class="proj-license">MIT</span></div>
-        </a>
-        <a class="proj-card" href="https://subashjaganathan.github.io/zero-to-secure/" target="_blank" rel="noopener">
-          <div class="proj-top"><span class="proj-icon"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M12 2 4 5.5v6c0 4.6 3.4 8.5 8 9.5 4.6-1 8-4.9 8-9.5v-6z"/><polyline points="9 12 11 14 15.5 9.5"/></svg></span><span class="proj-stars">web app</span></div>
-          <h3>zero-to-secure</h3>
-          <p>Zero to Secure: 278 plain-English security and privacy checks across 15 areas, each rated Essential, Optional or Advanced. Progress is stored locally in the browser, with no account, no backend and no tracking.</p>
-          <div class="proj-meta"><span class="lang-dot ts"></span>TypeScript<span class="proj-license">MIT</span></div>
-        </a>
-      </div>
-      <p class="proj-more">More on <a href="https://github.com/subashjaganathan" target="_blank" rel="noopener">github.com/subashjaganathan ↗</a></p>
-    </section>
-
-    <!-- ============ FREE RESOURCES: SECURITY CHECKLIST + PRIVACY ALTERNATIVES ============ -->
-    <section class="section spotlight-section" id="resources">
-      <div class="spotlight" id="checklist">
-        <div class="spot-copy">
-          <p class="spot-kicker">Free resource &middot; Security</p>
-          <h2 class="spot-title">Zero to Secure</h2>
-          <p class="spot-desc">Plain-English security and privacy checks for everyday life, from passwords and devices to backups,
-            finances and AI chatbots. Each check is rated Essential, Optional or Advanced, and your progress is saved only in
-            your browser: no account, no backend, no tracking.</p>
-          <div class="spot-stats">
-            <div><strong>278</strong><span>checks</span></div>
-            <div><strong>15</strong><span>areas</span></div>
-            <div><strong>113</strong><span>essential</span></div>
-          </div>
-          <div class="spot-actions">
-            <a class="btn btn-primary" href="https://subashjaganathan.github.io/zero-to-secure/" target="_blank" rel="noopener">Open the checklist &#8599;</a>
-            <a class="btn btn-ghost" href="https://github.com/subashjaganathan/zero-to-secure" target="_blank" rel="noopener">View source</a>
-          </div>
-        </div>
-        <div class="spot-panel" aria-hidden="true">
-          <div class="spot-panel-head"><span>Checklist preview</span><span>Saved in your browser</span></div>
-          <ul class="spot-list">
-            <li class="done">Use a Strong Password<span class="spot-area">Auth</span></li>
-            <li class="done">Don't Reuse Passwords<span class="spot-area">Auth</span></li>
-            <li class="done">Encrypt your Device<span class="spot-area">Devices</span></li>
-            <li>Follow the 3-2-1 Rule<span class="spot-area">Backup</span></li>
-            <li>Never Share Secrets with AI Chatbots<span class="spot-area">AI &amp; Privacy</span></li>
-          </ul>
-          <div class="spot-meter"><span></span></div>
-          <p class="spot-note">3 of 5 shown complete &middot; stored in your browser only</p>
-        </div>
-      </div>
-
-      <div class="spotlight spotlight-alt" id="privacy">
-        <div class="spot-copy">
-          <p class="spot-kicker">Free resource &middot; Privacy</p>
-          <h2 class="spot-title">Privacy Alternatives</h2>
-          <p class="spot-desc">A searchable directory of privacy-respecting tools, organised by the mainstream product each one
-            replaces: look up what you already use and see what to switch to. Filter by open source, independent audit or
-            anonymous payment, save a shortlist, and share direct links.</p>
-          <div class="spot-stats">
-            <div><strong>399</strong><span>tools</span></div>
-            <div><strong>13</strong><span>categories</span></div>
-            <div><strong>116</strong><span>open source</span></div>
-          </div>
-          <div class="spot-actions">
-            <a class="btn btn-primary" href="https://subashjaganathan.github.io/privacy-alternatives/" target="_blank" rel="noopener">Find an alternative &#8599;</a>
-            <a class="btn btn-ghost" href="https://github.com/subashjaganathan/privacy-alternatives" target="_blank" rel="noopener">View source</a>
-          </div>
-        </div>
-        <div class="spot-panel" aria-hidden="true">
-          <div class="spot-panel-head"><span>Popular swaps</span><span>No tracking</span></div>
-          <ul class="swap-list">
-            <li><span class="swap-old">LastPass</span><svg class="swap-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span class="swap-new">Bitwarden</span><span class="spot-area">Passwords</span></li>
-            <li><span class="swap-old">Gmail</span><svg class="swap-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span class="swap-new">ProtonMail</span><span class="spot-area">Email</span></li>
-            <li><span class="swap-old">WhatsApp</span><svg class="swap-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span class="swap-new">Signal</span><span class="spot-area">Messaging</span></li>
-            <li><span class="swap-old">Chrome</span><svg class="swap-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span class="swap-new">LibreWolf</span><span class="spot-area">Browser</span></li>
-            <li><span class="swap-old">Google</span><svg class="swap-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span class="swap-new">DuckDuckGo</span><span class="spot-area">Search</span></li>
-          </ul>
-          <p class="spot-note">Filters: open source &middot; audited &middot; mobile app &middot; anonymous payment</p>
         </div>
       </div>
     </section>
@@ -346,16 +394,21 @@
             <p class="tl-company">PwC India (PricewaterhouseCoopers Services LLP)</p>
             <ul>
               <li>Conduct comprehensive <strong>cybersecurity gap assessments</strong> across client environments, evaluating governance, processes and technical controls to baseline maturity and prioritize risk.</li>
+              <li>Carry out <strong>offensive security</strong> work as each engagement requires: <strong>red teaming</strong>, <strong>AI red teaming</strong>, <strong>penetration testing (VAPT)</strong>, <strong>social engineering</strong>, <strong>OSINT</strong> and <strong>dark web</strong> investigations.</li>
+              <li>Deliver <strong>blue team operations</strong> alongside it, including <strong>SOC operations &amp; detection</strong>, <strong>incident response</strong> and <strong>digital forensics (DFIR)</strong> for enterprise and critical-sector clients.</li>
+            </ul>
+            <details class="more"><summary>Show 8 more</summary>
+            <ul>
               <li>Design, develop, implement and maintain <strong>information security frameworks and control programs</strong> aligned to <strong>ISO/IEC 27001:2022</strong>, <strong>NIST CSF 2.0</strong>, <strong>NIST SP 800-53</strong> and other applicable industry standards.</li>
               <li>Perform <strong>risk assessments</strong> spanning cybersecurity &amp; information-security risk, <strong>business continuity &amp; operational resilience</strong>, and <strong>data protection &amp; privacy</strong>.</li>
               <li>Develop and document <strong>security policies, standards, procedures and guidelines</strong> aligned to international standards, contractual requirements and organizational objectives.</li>
               <li>Lead independent <strong>third-party security assessments, audits and maturity evaluations</strong>, delivering clear, actionable and risk-prioritized recommendations.</li>
               <li>Support clients in improving <strong>cybersecurity maturity</strong>: risk management, control design, remediation planning and continuous-improvement initiatives.</li>
-              <li>Deliver hands-on technical engagements spanning <strong>penetration testing (VAPT)</strong>, <strong>SOC operations &amp; detection</strong>, and <strong>digital forensics &amp; incident response (DFIR)</strong> for enterprise and critical-sector clients.</li>
               <li>Assess and secure <strong>Operational Technology &amp; IoT (OT / ICS / IoT)</strong> environments - governance, risk and technical controls for industrial, energy and critical-infrastructure clients.</li>
               <li>Manage <strong>client engagements end-to-end</strong> - RFP responses &amp; proposal development, engagement planning, execution &amp; delivery management, and stakeholder communication &amp; reporting.</li>
               <li>Collaborate across <strong>IT, engineering, legal, compliance and business leadership</strong> and external stakeholders to drive security outcomes.</li>
             </ul>
+            </details>
           </div>
         </article>
 
@@ -371,6 +424,9 @@
               <li>Lead EDR/XDR monitoring &amp; threat response with <strong>CrowdStrike Falcon</strong>: behavioural detection analysis, alert triage, host containment and remediation to minimize attacker dwell time and lateral movement.</li>
               <li>Drive end-to-end <strong>Incident Response engagements</strong> across endpoint, identity, network, cloud &amp; application layers, covering scoping, forensic evidence acquisition, root-cause analysis, containment, eradication and post-incident reporting.</li>
               <li>Conduct <strong>memory, disk and live-response forensics</strong> with Volatility, KAPE and Velociraptor, reconstructing attack timelines to support legal and compliance requirements.</li>
+            </ul>
+            <details class="more"><summary>Show 6 more</summary>
+            <ul>
               <li>Perform <strong>Cloud IR &amp; SOC operations</strong> across <strong>AWS and Oracle Cloud</strong>, investigating cloud-native threats, misconfigurations, IAM abuse and anomalous workload, storage and compute activity.</li>
               <li>Run hypothesis-driven &amp; IOC-based <strong>threat hunting</strong> across endpoint, identity, network and cloud telemetry, mapped to <strong>MITRE ATT&amp;CK</strong> to surface stealthy persistence missed by automated controls.</li>
               <li>Enrich detections and IR with <strong>threat intelligence</strong> (AlienVault OTX, GreyNoise, CloudSEK); manage risk-based <strong>vulnerability management across 200+ servers</strong> with false-positive validation and remediation tracking.</li>
@@ -378,6 +434,7 @@
               <li>Deliver <strong>AI Security assessments</strong>: LLM threat modeling, prompt-injection testing and agentic-AI workflow evaluation; built <strong>Claude API and MCP</strong> integrations to accelerate SOC triage and investigation.</li>
               <li>Drove measurable reduction in <strong>MTTD/MTTR</strong> through continuous detection-use-case tuning and IR playbook improvements.</li>
             </ul>
+            </details>
           </div>
         </article>
 
@@ -393,11 +450,15 @@
               <li>Delivered <strong>incident response &amp; remediation</strong> for enterprise clients across India and international geographies, ensuring swift containment and recovery from <strong>ransomware and APT campaigns</strong>.</li>
               <li>Analysed &amp; attributed multiple <strong>APT campaigns targeting Indian government clients</strong>, mapping adversary TTPs to <strong>MITRE ATT&amp;CK</strong> and delivering classified technical reports with remediation roadmaps.</li>
               <li>Performed <strong>Windows, Linux, mobile and cloud forensics</strong> (Azure AD sign-in logs, AWS CloudTrail, storage access patterns) for unauthorized-access and data-exfiltration investigations.</li>
+            </ul>
+            <details class="more"><summary>Show 4 more</summary>
+            <ul>
               <li>Conducted <strong>malware analysis &amp; reverse engineering</strong> to extract IOCs and TTPs, plus dark web forensics, brand monitoring and proactive threat intelligence for banking &amp; government sectors.</li>
               <li>Engineered <strong>detection rules and custom correlation logic</strong> across multiple SIEM platforms tailored to client-specific threat landscapes; led ransomware recovery and data restoration.</li>
               <li>Supported a foreign client with full-spectrum <strong>DFIR, SOC, MXDR deployment</strong> and brand monitoring while managing concurrent engagements under Big 4 delivery timelines.</li>
               <li>Presented investigation reports, executive summaries &amp; remediation roadmaps to client <strong>CISOs, IT leadership and legal teams</strong>.</li>
             </ul>
+            </details>
           </div>
         </article>
 
@@ -413,10 +474,14 @@
               <li>Ran <strong>SOC operations</strong> with <strong>IBM QRadar &amp; CrowdStrike</strong> for an RBI-regulated bank: log analysis, SIEM monitoring, incident triage, alert escalation and threat response.</li>
               <li>Performed risk-based <strong>vulnerability assessments on 3,000+ servers</strong>, network devices and endpoints with Tenable Nessus, and <strong>90+ application security assessments</strong> (Web &amp; Android) aligned to RBI / PCI DSS.</li>
               <li>Conducted DFIR investigations including <strong>ransomware malware analysis with successful decryption</strong> of sensitive files during active incidents, restoring business continuity.</li>
+            </ul>
+            <details class="more"><summary>Show 3 more</summary>
+            <ul>
               <li>Executed <strong>Purple Team assessments</strong> simulating real-world adversary techniques to validate and strengthen detection and response across SOC and IR teams.</li>
               <li>Integrated and tuned SIEM log sources across <strong>firewall, EDR, WAF and database</strong> platforms, improving detection coverage and reducing false positives.</li>
               <li>Participated in <strong>2 RBI-IDRBT Cyber Drills</strong>, validating incident-response readiness and demonstrating regulatory compliance.</li>
             </ul>
+            </details>
           </div>
         </article>
 
@@ -432,9 +497,13 @@
               <li>Performed risk-based <strong>vulnerability assessments on 1,200+ servers</strong>, network devices and endpoints, plus <strong>60+ application security assessments</strong>, for one of India's largest financial infrastructure organizations.</li>
               <li>Conducted <strong>OSINT, threat hunting &amp; cyber forensics</strong> for India's largest mutual fund company and a major bank: social profiling, email/phone enumeration, leaked-database discovery and exposed-asset identification.</li>
               <li>Investigated <strong>web attacks, server attacks, email crimes and dark web activity</strong> with evidence collection, artifact analysis and threat actor attribution.</li>
+            </ul>
+            <details class="more"><summary>Show 2 more</summary>
+            <ul>
               <li>Delivered <strong>ransomware malware analysis with file decryption</strong> and data recovery across HDD, SSD, RAID and cloud during active IR engagements.</li>
               <li>Hardened <strong>Web Application Firewalls to full block mode</strong> for external-facing applications, reducing application-layer attack exposure; delivered enterprise security awareness training.</li>
             </ul>
+            </details>
           </div>
         </article>
 
@@ -457,18 +526,140 @@
       </div>
     </section>
 
+    <!-- ============ PROJECTS ============ -->
+    <section class="section" id="projects">
+      <div class="section-head"><p class="eyebrow">Open source</p><h2 class="section-title">Tools I build and maintain</h2><p class="section-intro">Used by the DFIR community in real enterprise incident response.</p></div>
+      <div class="proj-grid">
+        <a class="proj-card" href="https://github.com/subashjaganathan/hawk-malware-scan" target="_blank" rel="noopener">
+          <div class="proj-top"><span class="proj-icon"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span><span class="proj-stars">malware scanner</span></div>
+          <h3>hawk-malware-scan</h3>
+          <p>Offline, explainable malware scanner for any file on any OS. Combines static analysis, heuristics and YARA rules to flag malicious files with clear, human-readable reasoning for every verdict.</p>
+          <div class="proj-meta"><span class="lang-dot py"></span>Python<span class="proj-license">MIT</span></div>
+        </a>
+        <a class="proj-card" href="https://github.com/subashjaganathan/windows-dfir-toolkit" target="_blank" rel="noopener">
+          <div class="proj-top"><span class="proj-icon"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span><span class="proj-stars"><svg aria-hidden="true" class="star-ico" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>17+</span></div>
+          <h3>windows-dfir-toolkit</h3>
+          <p>Professional Windows IR evidence collection toolkit: automated triage acquisition of volatile data, event logs, registry hives and forensic artifacts for enterprise incident response.</p>
+          <div class="proj-meta"><span class="lang-dot ps"></span>PowerShell<span class="proj-license">MIT</span></div>
+        </a>
+        <a class="proj-card" href="https://github.com/subashjaganathan/linux-dfir-toolkit" target="_blank" rel="noopener">
+          <div class="proj-top"><span class="proj-icon"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span><span class="proj-stars">pure bash</span></div>
+          <h3>linux-dfir-toolkit</h3>
+          <p>Enterprise-grade Linux DFIR &amp; incident response toolkit for rapid artifact collection, live response and triage across production server fleets.</p>
+          <div class="proj-meta"><span class="lang-dot sh"></span>Shell<span class="proj-license">MIT</span></div>
+        </a>
+      </div>
+      <p class="proj-more">More on <a href="https://github.com/subashjaganathan" target="_blank" rel="noopener">github.com/subashjaganathan ↗</a></p>
+    </section>
+
+    <!-- ============ FREE RESOURCES ============ -->
+    <section class="section" id="resources">
+      <div class="section-head"><p class="eyebrow">Free resources</p><h2 class="section-title">Security help for everyone</h2></div>
+      <div class="res-grid">
+        <article class="res-card r1">
+          <p class="res-kicker">Checklist</p><h3>Zero to Secure</h3><p>Plain-English security and privacy checks for everyday life. Your progress stays in your browser.</p>
+          <ul class="res-stats"><li><strong>317</strong> checks</li><li><strong>18</strong> areas</li></ul>
+          <a class="btn btn-ghost" href="https://subashjaganathan.github.io/zero-to-secure/" target="_blank" rel="noopener">Open the checklist &#8599;</a>
+        </article>
+        <article class="res-card r2">
+          <p class="res-kicker">Directory</p><h3>Privacy Alternatives</h3><p>Look up an app you already use and see what to switch to. Filter by open source or independent audit.</p>
+          <ul class="res-stats"><li><strong>417</strong> tools</li><li><strong>203</strong> open source</li></ul>
+          <a class="btn btn-ghost" href="https://subashjaganathan.github.io/privacy-alternatives/" target="_blank" rel="noopener">Find an alternative &#8599;</a>
+        </article>
+        <article class="res-card r3">
+          <p class="res-kicker">Awareness channel</p><h3>Cyber Thinnai</h3><p>My cybersecurity news and awareness channel. Cyber intelligence for every home, told in Tamil and English.</p>
+          <ul class="res-stats"><li><strong>@cyberthinnai</strong> </li></ul>
+          
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ TALKS ============ -->
+    <section class="section" id="talks">
+      <div class="section-head"><p class="eyebrow">Speaking</p><h2 class="section-title">Speaking &amp; community</h2><p class="section-intro">Beyond client engagements, I contribute to the wider security community as a speaker, educator and curriculum advisor.</p></div>
+      <div class="talk">
+        <a class="talk-img" href="https://github.com/subashjaganathan/vehicle-security-lab/blob/main/slides/Vehicle-Security-DCG-Coimbatore-2026.pdf" target="_blank" rel="noopener"><img src="assets/vehicle-talk.webp" width="1000" height="563" loading="lazy" alt="Cover slide of my Vehicle Security talk" /></a>
+        <div class="talk-copy">
+          <p class="talk-date">12 December 2026 &middot; Expert talk</p>
+          <h3>Vehicle Security: hacking and defending the computer on wheels</h3>
+          <p>How cars are attacked, from the 2015 Jeep hack to CAN injection theft, and how a vehicle SOC and DFIR team respond.
+            Given with a live demo at the DCG Coimbatore Cyber Security Meetup, which 900+ people attended.</p>
+          <p class="talk-links"><a href="https://github.com/subashjaganathan/vehicle-security-lab/blob/main/slides/Vehicle-Security-DCG-Coimbatore-2026.pdf" target="_blank" rel="noopener">Slides &#8599;</a><a href="https://github.com/subashjaganathan/vehicle-security-lab/blob/main/guide/Vehicle-Security-Lab-Easy-Guide.pdf" target="_blank" rel="noopener">Beginner&rsquo;s guide &#8599;</a><a href="vehicle-lab/">Live lab</a></p>
+        </div>
+      </div>
+      <h3 class="talk-head">Previous talks</h3>
+      <ul class="talk-list">
+        <li><span>Sep 2026</span><div><strong>Balancing Cyber Resilience with Cost &amp; Complexity</strong><small>Panellist, CIO500 &amp; Accelerator X Awards, Taj Vivanta, Coimbatore</small></div><a href="https://www.enterpriseitworld.com/cio500-accelerator-x-awards-2026-reaches-coimbatore-today-at-taj-vivanta/" target="_blank" rel="noopener" aria-label="Event page: Balancing Cyber Resilience with Cost &amp; Complexity">Event page &#8599;</a></li>
+        <li><span>Sep 2026</span><div><strong>Cybersecurity: Industry, Innovation &amp; Future</strong><small>Panellist, DCG Coimbatore Conference, Dr. NGP Institute of Technology</small></div><a href="https://covaimail.com/ngp-itech-hosts-dcg-coimbatore-conference-2026-bringing-together-400-participants-on-cybersecurity-trends/" target="_blank" rel="noopener" aria-label="Event page: Cybersecurity: Industry, Innovation &amp; Future">Event page &#8599;</a></li>
+        <li><span>11 Jul 2026</span><div><strong>From Alert to Incident Response: Real-World Incident Response &amp; Forensics</strong><small>Meetup talk, null Chennai and CSA Tamil Nadu, YuniQ, Chennai</small></div><a href="https://luma.com/f36mlg9v" target="_blank" rel="noopener" aria-label="Event page: From Alert to Incident Response: Real-World Incident Response &amp; Forensics">Event page &#8599;</a></li>
+        <li><span>27 Jun 2026</span><div><strong>Alert to Evidence: Digital Forensics &amp; Incident Response</strong><small>One-day workshop, Vellore Institute of Technology (VIT), online</small></div><a href="https://vit.ac.in/wp-content/uploads/2026/06/Evidence-Digital.pdf" target="_blank" rel="noopener" aria-label="Event page: Alert to Evidence: Digital Forensics &amp; Incident Response">Event page &#8599;</a></li>
+        <li><span>30 May 2026</span><div><strong>Real World Incident Response and Forensics</strong><small>Conference talk, BSides Chennai 2026</small></div><a href="https://www.bsideschennai.in/speakers" target="_blank" rel="noopener" aria-label="Event page: Real World Incident Response and Forensics">Event page &#8599;</a></li>
+        <li><span>13&ndash;14 Feb 2026</span><div><strong>Web Application Security</strong><small>Guest lecture, Dr. N.G.P. Arts and Science College, Coimbatore</small></div><a href="https://www.drngpasc.ac.in/computer-science-cyber-security" target="_blank" rel="noopener" aria-label="Event page: Web Application Security">Event page &#8599;</a></li>
+        <li><span>19 Oct 2024</span><div><strong>Drone Forensics 101</strong><small>Online workshop, OWASP Coimbatore</small></div><a href="https://owasp.github.io/www-chapter-coimbatore/" target="_blank" rel="noopener" aria-label="Event page: Drone Forensics 101">Event page &#8599;</a></li>
+        <li><span>3 Oct 2024</span><div><strong>Mobile and Drone Forensics, with OSINT and hacking tool demos</strong><small>Resource person, National conference, AJK College of Arts and Science, Coimbatore</small></div><a href="https://ajkcas.ac.in/national-level-conference-on-innovations-in-cyber-security-technology/" target="_blank" rel="noopener" aria-label="Event page: Mobile and Drone Forensics, with OSINT and hacking tool demos">Event page &#8599;</a></li>
+        <li><span>24 Aug 2024</span><div><strong>Digital Forensics &amp; Incident Response Operations</strong><small>Meetup talk, OWASP and null Coimbatore, Sri Krishna Arts and Science College</small></div><a href="https://owasp.github.io/www-chapter-coimbatore/" target="_blank" rel="noopener" aria-label="Event page: Digital Forensics &amp; Incident Response Operations">Event page &#8599;</a></li>
+        <li><span>19 Mar 2022</span><div><strong>Cyber Crime Investigation: Indian Scenario</strong><small>Webinar, OWASP Coimbatore</small></div><a href="https://owasp.github.io/www-chapter-coimbatore/" target="_blank" rel="noopener" aria-label="Event page: Cyber Crime Investigation: Indian Scenario">Event page &#8599;</a></li>
+      </ul>
+      <h3 class="talk-head">On TV and YouTube</h3>
+      <p class="talk-note">Interviews in Tamil on scams, hacking and staying safe online.</p>
+      <ul class="talk-list">
+        <li><span>17 Sep 2026</span><div><strong>Who leads in AI, and is the race a danger to people?</strong><small>IBC Tamil</small></div><a href="https://www.youtube.com/watch?v=D5SCwrc3fuM" target="_blank" rel="noopener" aria-label="Watch: Who leads in AI, and is the race a danger to people?">Watch &#8599;</a></li>
+        <li><span>17 Feb 2025</span><div><strong>How card details are stolen without you noticing</strong><small>Galatta Voice</small></div><a href="https://www.youtube.com/watch?v=Tl-Yt5wkWIw" target="_blank" rel="noopener" aria-label="Watch: How card details are stolen without you noticing">Watch &#8599;</a></li>
+        <li><span>13 Feb 2025</span><div><strong>Inside a video call &ldquo;digital arrest&rdquo;</strong><small>Galatta Voice</small></div><a href="https://www.youtube.com/watch?v=W6922mxLJJ0" target="_blank" rel="noopener" aria-label="Watch: Inside a video call &ldquo;digital arrest&rdquo;">Watch &#8599;</a></li>
+        <li><span>21 Oct 2024</span><div><strong>Lost your phone? How mobile tracking works</strong><small>Cover Story</small></div><a href="https://www.youtube.com/watch?v=dTIUBWXNloo" target="_blank" rel="noopener" aria-label="Watch: Lost your phone? How mobile tracking works">Watch &#8599;</a></li>
+        <li><span>2 Sep 2024</span><div><strong>The training colleges behind online fraud</strong><small>IBC Tamil</small></div><a href="https://www.youtube.com/watch?v=zeV0FBG6qqA" target="_blank" rel="noopener" aria-label="Watch: The training colleges behind online fraud">Watch &#8599;</a></li>
+        <li><span>24 Jul 2024</span><div><strong>Hackers targeting banks, and the WazirX hack</strong><small>IBC Tamil</small></div><a href="https://www.youtube.com/watch?v=ANhSTew6RmI" target="_blank" rel="noopener" aria-label="Watch: Hackers targeting banks, and the WazirX hack">Watch &#8599;</a></li>
+      </ul>
+      <details class="talk-more"><summary>Show 11 more interviews</summary>
+      <ul class="talk-list">
+        <li><span>20 Jul 2024</span><div><strong>The CrowdStrike update and the global Microsoft outage</strong><small>IBC Tamil</small></div><a href="https://www.youtube.com/watch?v=QN7MWKWIb1k" target="_blank" rel="noopener" aria-label="Watch: The CrowdStrike update and the global Microsoft outage">Watch &#8599;</a></li>
+        <li><span>23 May 2024</span><div><strong>Scams that use Instagram hacking as bait</strong><small>Rednool Plus</small></div><a href="https://www.youtube.com/watch?v=bkGC5ilkbQ0" target="_blank" rel="noopener" aria-label="Watch: Scams that use Instagram hacking as bait">Watch &#8599;</a></li>
+        <li><span>21 May 2024</span><div><strong>Signs that your phone is hacked, and loan apps</strong><small>Rednool Plus</small></div><a href="https://www.youtube.com/watch?v=9OhgnaoE7fs" target="_blank" rel="noopener" aria-label="Watch: Signs that your phone is hacked, and loan apps">Watch &#8599;</a></li>
+        <li><span>4 Feb 2024</span><div><strong>How Instagram accounts get hacked</strong><small>Kumudam</small></div><a href="https://www.youtube.com/watch?v=QEJJoM3LJAA" target="_blank" rel="noopener" aria-label="Watch: How Instagram accounts get hacked">Watch &#8599;</a></li>
+        <li><span>18 Oct 2023</span><div><strong>The story behind starting my own company</strong><small>Cover Story</small></div><a href="https://www.youtube.com/watch?v=E8DXbL_QRiU" target="_blank" rel="noopener" aria-label="Watch: The story behind starting my own company">Watch &#8599;</a></li>
+        <li><span>16 Aug 2023</span><div><strong>Money lost through a shopping app</strong><small>Vikatan TV</small></div><a href="https://www.youtube.com/watch?v=-ZOBKj3dQhM" target="_blank" rel="noopener" aria-label="Watch: Money lost through a shopping app">Watch &#8599;</a></li>
+        <li><span>24 Jul 2023</span><div><strong>Artificial intelligence and IT job losses</strong><small>Vikatan TV</small></div><a href="https://www.youtube.com/watch?v=kSXrO20HUWc" target="_blank" rel="noopener" aria-label="Watch: Artificial intelligence and IT job losses">Watch &#8599;</a></li>
+        <li><span>11 May 2023</span><div><strong>The risks of using AI</strong><small>IBC Tamil</small></div><a href="https://www.youtube.com/watch?v=hS6L6YnCWOY" target="_blank" rel="noopener" aria-label="Watch: The risks of using AI">Watch &#8599;</a></li>
+        <li><span>8 May 2023</span><div><strong>Why Telegram became a hub for hackers</strong><small>IBC Tamil</small></div><a href="https://www.youtube.com/watch?v=3Qz4LnO7v7Q" target="_blank" rel="noopener" aria-label="Watch: Why Telegram became a hub for hackers">Watch &#8599;</a></li>
+        <li><span>24 Dec 2022</span><div><strong>Loan app dangers and how to protect your phone</strong><small>SSF Movies</small></div><a href="https://www.youtube.com/watch?v=GgknoZsjOjY" target="_blank" rel="noopener" aria-label="Watch: Loan app dangers and how to protect your phone">Watch &#8599;</a></li>
+        <li><span>1 Nov 2022</span><div><strong>Fake charity calls and bitcoin fraud</strong><small>SS Music</small></div><a href="https://www.youtube.com/watch?v=5KNpGM2hXz8" target="_blank" rel="noopener" aria-label="Watch: Fake charity calls and bitcoin fraud">Watch &#8599;</a></li>
+      </ul></details>
+      <div class="impact-cards two">
+        <div class="impact-card">
+          <span class="ic-icon"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
+          <h3>Conference Speaker</h3>
+          <p>Speaker at security conferences and blue-team forums, sharing <strong>real-world Digital Forensics &amp; Incident Response</strong> experience: triage, evidence preservation, timeline reconstruction and coordinating response under pressure.</p>
+        </div>
+        <div class="impact-card">
+          <span class="ic-icon"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+          <h3>Curriculum Advisor</h3>
+          <p>Invited as an <strong>industry expert</strong> to academic boards and curriculum committees, helping align cybersecurity programs with the evolving threat landscape and industry expectations.</p>
+        </div>
+        <div class="impact-card">
+          <span class="ic-icon"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+          <h3>Academic Collaboration</h3>
+          <p>Engaged with universities as an <strong>external examiner and evaluator</strong>, reviewing final-year cybersecurity and engineering projects and mentoring the next generation of security practitioners.</p>
+        </div>
+        <div class="impact-card">
+          <span class="ic-icon"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+          <h3>Knowledge Sharing</h3>
+          <p>Author of free, in-depth security resources spanning <strong>threat hunting, detection engineering and DFIR</strong>, mapping adversary techniques to practical detection queries. Active writer and contributor on emerging AI-security threats.</p>
+        </div>
+      </div>
+      <div class="community-cta">
+        <a href="volunteering.html" class="btn btn-ghost">My volunteering record &#8594;</a>
+        <p class="community-cta-note">10 volunteer roles, including Cyber Forensic Expert with the Ministry of Home Affairs.</p>
+      </div>
+    </section>
+
     <!-- ============ IMPACT ============ -->
     <section class="section" id="impact">
       <div class="section-head"><p class="eyebrow">Impact</p><h2 class="section-title">Impact in numbers</h2></div>
       <div class="stats-grid">
-        <div class="stat"><span class="stat-num" data-count="6">0</span><span class="stat-plus">+</span><p>Years of Experience</p></div>
-        <div class="stat"><span class="stat-num" data-count="20">0</span><span class="stat-plus">+</span><p>Organizations Recovered After Breaches</p></div>
-        <div class="stat"><span class="stat-num" data-count="3000">0</span><span class="stat-plus">+</span><p>Servers Assessed &amp; Secured</p></div>
-        <div class="stat"><span class="stat-num" data-count="150">0</span><span class="stat-plus">+</span><p>Web &amp; Mobile Apps Tested</p></div>
-        <div class="stat"><span class="stat-num" data-count="200">0</span><span class="stat-plus">+</span><p>Fraud Cases Dismantled</p></div>
-        <div class="stat"><span class="stat-num" data-count="1000">0</span><span class="stat-plus">+</span><p>Morphed Images Taken Down</p></div>
-        <div class="stat"><span class="stat-num" data-count="50000">0</span><span class="stat-plus">+</span><p>Professionals &amp; Police Officers Trained</p></div>
-        <div class="stat"><span class="stat-num" data-count="14">0</span><span class="stat-plus">+</span><p>Industry Certifications</p></div>
+        <div class="stat"><span class="stat-num" data-count="10000">0</span><span class="stat-plus">+</span><p>Servers Assessed &amp; Secured</p></div>
+        <div class="stat"><span class="stat-num" data-count="450">0</span><span class="stat-plus">+</span><p>Web &amp; Mobile Apps Tested</p></div>
+        <div class="stat"><span class="stat-num" data-count="500">0</span><span class="stat-plus">+</span><p>Fraud Cases Dismantled</p></div>
+        <div class="stat"><span class="stat-num" data-count="1240">0</span><span class="stat-plus">+</span><p>Morphed Images Taken Down</p></div>
       </div>
 
       <div class="impact-cards">
@@ -495,7 +686,7 @@
         <div class="impact-card">
           <span class="ic-icon"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5.25-3.5 9.4-8 10-4.5-.6-8-4.75-8-10V6z"/></svg></span>
           <h3>Victim Protection at Scale</h3>
-          <p>Helped identify and remove <strong>1,000+ digitally manipulated images</strong> used in cybercrime, and dismantled <strong>200+ fraudulent loan app cases</strong>, recovering evidence and preventing further financial harm.</p>
+          <p>Helped identify and remove <strong>1,240+ digitally manipulated images</strong> used in cybercrime, and dismantled <strong>500+ fraud cases</strong>, including 200+ fraudulent loan app cases, recovering evidence and preventing further financial harm.</p>
         </div>
         <div class="impact-card">
           <span class="ic-icon"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></span>
@@ -505,85 +696,37 @@
       </div>
     </section>
 
-    <!-- ============ SPEAKING & COMMUNITY ============ -->
-    <section class="section" id="community">
-      <div class="section-head"><p class="eyebrow">Community</p><h2 class="section-title">Speaking &amp; community</h2><p class="section-intro">Beyond client engagements, I contribute to the wider security community as a speaker, educator and curriculum advisor.</p></div>
-      <div class="impact-cards">
-        <div class="impact-card">
-          <span class="ic-icon"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
-          <h3>Conference Speaker</h3>
-          <p>Speaker at security conferences and blue-team forums, sharing <strong>real-world Digital Forensics &amp; Incident Response</strong> experience: triage, evidence preservation, timeline reconstruction and coordinating response under pressure.</p>
-        </div>
-        <div class="impact-card">
-          <span class="ic-icon"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
-          <h3>Curriculum Advisor</h3>
-          <p>Invited as an <strong>industry expert</strong> to academic boards and curriculum committees, helping align cybersecurity programs with the evolving threat landscape and industry expectations.</p>
-        </div>
-        <div class="impact-card">
-          <span class="ic-icon"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
-          <h3>Academic Collaboration</h3>
-          <p>Engaged with universities as an <strong>external examiner and evaluator</strong>, reviewing final-year cybersecurity and engineering projects and mentoring the next generation of security practitioners.</p>
-        </div>
-        <div class="impact-card">
-          <span class="ic-icon"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
-          <h3>Knowledge Sharing</h3>
-          <p>Author of free, in-depth security resources spanning <strong>threat hunting, detection engineering and DFIR</strong>, mapping adversary techniques to practical detection queries. Active writer and contributor on emerging AI-security threats.</p>
-        </div>
-      </div>
-      <div class="community-cta">
-        <a href="volunteering.html" class="btn btn-primary">View Volunteering &amp; Community Record &#8594;</a>
-        <p class="community-cta-note">10 volunteer roles: MHA &amp; Govt. of Tamil Nadu, OWASP, DEF CON, Cloud Security Alliance and more.</p>
-      </div>
-    </section>
-
-    <!-- ============ EASTER EGG: EVIDENCE LOCKER (egg.js) ============ -->
-    <section class="section" id="play">
-      <div class="locker-card">
-        <div class="locker-copy">
-          <p class="eyebrow">Off the clock</p>
-          <h2 class="section-title">Can you open the Evidence Locker?</h2>
-          <p class="section-intro">A code-breaking puzzle I built for this site. Three locked systems, each giving you fewer clues
-            than the last: first every digit is marked, then you only learn how many are right, and the final one is hex
-            with repeats against a three-minute clock.</p>
-          <div class="hero-actions">
-            <button type="button" class="btn btn-primary" data-egg>Play Evidence Locker</button>
-          </div>
-          <p class="locker-note">Shortcut: type <kbd>hunt</kbd> anywhere on this site.</p>
-        </div>
-        <ol class="locker-levels" aria-label="Levels">
-          <li><b>1</b><span><strong>Workstation</strong>4 digits, every digit marked, 8 tries</span></li>
-          <li><b>2</b><span><strong>File server</strong>5 digits, counts only, 10 tries</span></li>
-          <li><b>3</b><span><strong>Domain controller</strong>4 hex characters, repeats, 3 minutes</span></li>
-        </ol>
-      </div>
-    </section>
 
     <!-- ============ CERTIFICATIONS ============ -->
     <section class="section" id="certs">
       <div class="section-head"><p class="eyebrow">Credentials</p><h2 class="section-title">Certifications &amp; education</h2></div>
+      <div class="cert-new">
+        <span class="cert-badge">New</span>
+        <div><h3>CASUM: Certified Automotive Software Update Manager</h3><p>ISO 24089 &middot; T&Uuml;V S&Uuml;D South Asia Academy &middot; December 2026</p></div>
+      </div>
       <div class="certs-grid">
         <div class="cert-group">
           <h3><svg aria-hidden="true" class="ico cert-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Forensics &amp; IR</h3>
           <ul>
-            <li><strong>CHFI</strong> - Computer Hacking Forensic Investigator <span>EC-Council</span></li>
-            <li><strong>iOS Forensics</strong> <span>Belkasoft</span></li>
-            <li><strong>Android Forensics</strong> <span>Belkasoft</span></li>
+            <li><strong>CHFI</strong> &ndash; Computer Hacking Forensic Investigator <span>EC-Council &middot; earned 2022</span></li>
+            <li><strong>iOS Forensics</strong> <span>Belkasoft &middot; 2023</span></li>
+            <li><strong>Android Forensics</strong> <span>Belkasoft &middot; 2024</span></li>
             <li><strong>Windows Forensics</strong> <span>Belkasoft</span></li>
           </ul>
         </div>
         <div class="cert-group">
           <h3><svg aria-hidden="true" class="ico cert-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/><line x1="12" y1="1" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="1" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="23" y2="12"/></svg>Offensive Security</h3>
           <ul>
-            <li><strong>CEH</strong> - Certified Ethical Hacker <span>EC-Council</span></li>
-            <li><strong>CNSS</strong> - Certified Network Security Specialist <span>ICSI</span></li>
+            <li><strong>CEH</strong> &ndash; Certified Ethical Hacker <span>EC-Council &middot; earned 2021</span></li>
+            <li><strong>CNSS</strong> &ndash; Certified Network Security Specialist <span>ICSI &middot; 2020</span></li>
           </ul>
         </div>
         <div class="cert-group">
           <h3><svg aria-hidden="true" class="ico cert-ico" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>Cloud &amp; Network</h3>
           <ul>
-            <li><strong>AZ-500</strong> - Azure Security Engineer Associate <span>Microsoft</span></li>
-            <li><strong>CCZT</strong> - Certified Cloud Zero Trust <span>Cloud Security Alliance</span></li>
-            <li><strong>NSE 1 &amp; NSE 2</strong> - Network Security Expert <span>Fortinet</span></li>
+            <li><strong>AZ-500</strong> &ndash; Azure Security Engineer Associate <span>Microsoft</span></li>
+            <li><strong>CCZT</strong> &ndash; Certified Cloud Zero Trust <span>Cloud Security Alliance</span></li>
+            <li><strong>NSE 1 &amp; NSE 2</strong> &ndash; Network Security Expert <span>Fortinet &middot; earned 2021&ndash;22</span></li>
           </ul>
         </div>
         <div class="cert-group">
@@ -618,6 +761,29 @@
       </div>
     </section>
 
+
+    <!-- ============ EASTER EGG: EVIDENCE LOCKER (egg.js) ============ -->
+    <section class="section" id="play">
+      <div class="locker-card">
+        <div class="locker-copy">
+          <p class="eyebrow">Off the clock</p>
+          <h2 class="section-title">Can you open the Evidence Locker?</h2>
+          <p class="section-intro">A code-breaking puzzle I built for this site. Three locked systems, each giving you fewer clues
+            than the last: first every digit is marked, then you only learn how many are right, and the final one is hex
+            with repeats against a three-minute clock.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-egg>Play Evidence Locker</button>
+          </div>
+          <p class="locker-note">Shortcut: type <kbd>hunt</kbd> anywhere on this site.</p>
+        </div>
+        <ol class="locker-levels" aria-label="Levels">
+          <li><b>1</b><span><strong>Workstation</strong>4 digits, every digit marked, 8 tries</span></li>
+          <li><b>2</b><span><strong>File server</strong>5 digits, counts only, 10 tries</span></li>
+          <li><b>3</b><span><strong>Domain controller</strong>4 hex characters, repeats, 3 minutes</span></li>
+        </ol>
+      </div>
+    </section>
+
     <!-- ============ CONTACT ============ -->
     <section class="section contact" id="contact">
       <div class="section-head"><p class="eyebrow">Contact</p><h2 class="section-title">Get in touch</h2></div>
@@ -648,6 +814,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=9"></script>
+  <script src="script.js?v=12"></script>
 </body>
 </html>

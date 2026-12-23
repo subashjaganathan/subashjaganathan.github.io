@@ -109,7 +109,7 @@
 (function () {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
   var sel = ".section-head, .about-text, .facts, .skill-card, .frameworks, .proj-card, .spotlight, .tl-item, " +
-            ".stats-grid, .impact-card, .community-cta, .cert-group, .edu-card, .contact-box, .vol-card";
+            ".do-card, .res-card, .talk, .cert-new, .stats-grid, .impact-card, .community-cta, .cert-group, .edu-card, .contact-box, .vol-card";
   var fold = window.innerHeight;
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
@@ -179,4 +179,34 @@
 (function () {
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
+})();
+
+/* ---------- DFIR across industries: case text is in the page; the 3D scene (cases.js) loads when about to be seen ---------- */
+(function () {
+  var root = document.getElementById("cases");
+  if (!root) return;
+  var all = function (q, el) { return [].slice.call((el || root).querySelectorAll(q)); };
+  var tabs = all("[data-case]"), cases = all(".case"), pins = all(".pin"), stage = document.getElementById("caseStage"), pause = root.querySelector(".case-pause");
+  var view = null, cur = "banking", held = false;
+
+  function steps(n) { all(".case-steps li", document.getElementById("case-" + cur)).forEach(function (li, i) { li.classList.toggle("found", i < n); }); }
+  function hold(v) { held = v; pause.textContent = v ? "Play animation" : "Pause animation"; if (view) view.hold(v); }
+  function pick(name) {
+    cur = name;
+    tabs.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-case") === name)); });
+    cases.forEach(function (c) { c.hidden = c.id !== "case-" + name; });
+    all(".case-steps h4", document.getElementById("case-" + name)).forEach(function (h, i) { pins[i].lastElementChild.textContent = h.textContent; });
+    if (view) { view.show(name); if (held) hold(false); }
+  }
+  tabs.forEach(function (b) { b.addEventListener("click", function () { pick(b.getAttribute("data-case")); }); });
+  pause.addEventListener("click", function () { hold(!held); });
+  pick(cur);
+
+  function load() {
+    import("./cases.js?v=3").then(function (m) { view = m.start(stage, pins, steps); stage.classList.add("live"); view.show(cur); pause.hidden = view.still; })
+      .catch(function () { /* no WebGL: the still picture stays, and all the text is already there */ });
+  }
+  if (!("IntersectionObserver" in window)) { load(); return; }
+  var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: "500px" });
+  io.observe(stage);
 })();
